@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tamil-radio
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: tamil-radio
+  template:
+    metadata:
+      labels:
+        app: tamil-radio
+    spec:
+      containers:
+        - name: tamil-radio
+          image: tamil-radio:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
